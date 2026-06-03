@@ -30,13 +30,42 @@ Auditar la seguridad del dispositivo, extraer información de cuentas vinculadas
 
 ## 🛠️ Metodología paso a paso
 
-### 1. Preparación del entornoadb tcpip 5555
-adb connect 192.168.1.109:5555   # IP del dispositivo
+### 1. Preparación del entorno
 
 **Objetivo:** Establecer una conexión ADB estable para ejecutar comandos en el dispositivo.
+- **Instalación de ADB en Linux MX:**
+  ```bash
+  sudo apt update
+  sudo apt install adb
+  
+      Configuración del Samsung Galaxy A15:
+
+        Activar Opciones de desarrollador (pulsar 7 veces sobre "Número de compilación" en Ajustes > Acerca del teléfono).
+
+        Activar Depuración USB y Depuración inalámbrica dentro de Opciones de desarrollador.
+
+        Conectar el dispositivo por primera vez vía USB y autorizar la depuración (marcar "siempre permitir").
+
+    Conexión por WiFi:
+    bash
+
+    adb tcpip 5555
+    adb connect 192.168.1.109:5555   # IP del dispositivo
+
+    Verificar conexión:
+    bash
+
+    adb devices
+
+    Salida esperada:
+    text
+
+    List of devices attached
+    192.168.1.109:5555    device
+
 2. Extracción de información de cuentas (reconocimiento)
 
-Objetivo: Listar todas las cuentas vinculadas al dispositivo, especialmente la cuenta Samsung y otras cuentas sensibles.
+Objetivo: Listar todas las cuentas vinculadas al dispositivo, especialmente la cuenta Samsung.
 bash
 
 adb shell dumpsys account > cuentas_audit.txt
@@ -55,7 +84,7 @@ Análisis del volcado (resultados anonimizados):
 
     Usuario secundario (User 150 – Secure Folder): 2 cuentas (Google, WhatsApp Business).
 
-Hallazgo crítico: La cuenta Samsung está activa y es del tipo com.osp.app.signin, que es la responsable del bloqueo FRP.
+Hallazgo crítico: La cuenta Samsung está activa y es del tipo com.osp.app.signin, responsable del bloqueo FRP.
 3. Intentos de eliminación de cuenta Samsung vía ADB shell
 
 Se probaron múltiples comandos estándar y avanzados sin obtener acceso root. Todos fueron bloqueados por las protecciones de Android 16 y One UI 6.1.
@@ -151,16 +180,9 @@ Confirmación: La cuenta no fue eliminada ni deshabilitada. El FRP permanecería
 
 🧑‍💻 Autor
 
-Tu Nombre – Estudiante de Ciberseguridad / Investigador independiente
+cosmenoide dev – Estudiante de Ciberseguridad / Investigador independiente
 GitHub • LinkedIn
 📜 Licencia
 
 Este proyecto es solo para fines educativos. No me hago responsable del mal uso de la información aquí contenida.
 text
-
-
----
-
-Puedes copiar este bloque directamente en tu `README.md`. Asegúrate de reemplazar `usuario@example.com` y los enlaces personales con los tuyos. ¿Necesitas alguna modificación adicional?
-
-
