@@ -1,0 +1,1 @@
+# Samsung-A15-Bit-7-Pentes
